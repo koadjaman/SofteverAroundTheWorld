@@ -854,7 +854,7 @@ function buildCal(){
   const dt=new Date(start);dt.setDate(start.getDate()+i);
   const I=info(dt),city=I.D&&I.D.city!=="bkk"?CITY[I.D.city].en:"";
   const mo=(I.d===1||i===0)?`<span class="mo">${MEN[I.m]}</span>`:"";
-  h+=`<button class="cell ${I.cls}${I.inRange?"":" dim"}" data-k="${I.k}" aria-pressed="false" aria-label="${WD[I.dow]} ${I.d} ${MON[I.m]} · ${I.s}${city?" · "+city:""}">${I.k===today?'<span class="td">Today</span>':""}<span><span class="d tnum">${I.d}</span>${mo}</span><span class="c">${city}</span><span class="s">${I.s}</span></button>`;
+  h+=`<button class="cell ${I.cls}${I.inRange?"":" dim"}" data-k="${I.k}" aria-pressed="false" aria-label="${WD[I.dow]} ${I.d} ${MON[I.m]} · ${I.s}${city?" · "+city:""}">${I.k===today?'<span class="td">Today</span>':""}<span><span class="d tnum">${I.d}</span>${mo}</span><span class="c">${city}</span><span class="s">${I.cls==="leave"||I.cls==="off"?"&nbsp;":I.s}</span></button>`;
  }
  $("#cal").innerHTML=h;
  $("#cal").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b)show(b.dataset.k);});
