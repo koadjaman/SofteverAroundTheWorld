@@ -870,7 +870,7 @@ function show(k){
  else if(I.cls==="work") reach=`<h3 class="th">เวลาทำงานปกติ</h3><p>09:00–18:00</p>`;
  else reach=`<h3 class="th">วันหยุด</h3><p>เรื่องด่วนติดต่อหัวหน้าทีมงาน หรือคนที่มอบหมายไว้</p>`;
  $("#panel").innerHTML=`
-  <div><span class="lbl">${WFULL[I.dow]} · ${MEN[I.m]} ${I.d}, ${I.y}</span><h3 class="th">${WD[I.dow]} ${I.d} ${MON[I.m]}</h3><p>${I.s}</p></div>
+  <div><span class="lbl">${WFULL[I.dow]} · ${MEN[I.m]} ${I.d}, ${I.y}</span><h3 class="th">${WD[I.dow]} ${I.d} ${MON[I.m]}</h3>${I.cls==="leave"||I.cls==="off"?"":`<p>${I.s}</p>`}</div>
   <div><span class="lbl">Location</span>${where}</div>
   <div><span class="lbl">Contact</span>${reach}</div>`;
 }
